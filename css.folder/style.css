@@ -1,0 +1,406 @@
+@charset "UTF-8";
+
+
+
+/*the logo + the title of the website*/
+/*put the logo on the left side corner and the title at center*/
+html{
+    font-size: 100%;
+}
+.header{
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;/* it put the title at the center of the header*/ 
+    gap:15px; /*  the space between the logo and the title*/
+    padding: 10px 20px;
+    font-size: 2.0rem;
+    
+}
+/*logo of the website*/
+.logo{
+    width:100px;
+    height:auto;
+    left:10px;
+    position:absolute; /*keep the logo to the left top corner*/
+    display: flex;
+    flex-direction: row;
+   
+      
+}
+.header h1{
+    margin:0;
+    color:white ;
+    font-family:Serif;
+}
+/*Navigation Bar settings*/
+#nav ul{
+    list-style-type: none;/* remove the default setting of the list such as the numbers*/
+    position:sticky;/*make the nav bar appear on top of the page even if you move down*/
+    top:10%;
+    width:100%;
+    margin:0;
+    padding:0;
+   display:flex;
+    justify-content: center;
+    border-radius: 5px;
+  
+}
+
+#nav ul li a{
+   display:block; 
+    border-right: 1px solid purple;
+    color: black;
+    margin:0;
+   padding:15px 15px 15px 15px;
+   text-align: center;
+   background: var(--accent);
+    text-decoration: none;
+}
+/* removes the last border line*/
+#nav ul li:last-child a{
+    border-right:none;
+}
+
+/*change the background when you hover over it and also increase the size*/
+#nav ul li a:hover{
+   
+    background: var(--hover);
+    font-size: 25px;
+}
+
+#nav ul .active{
+    display: flex;
+}
+#nav .hamburger{
+  display:none;
+  font-size: 20px;
+  cursor:pointer;
+}
+ /*adjust the content to the size of the screen*/
+        @media (max-width:700px){
+              #nav .hamburger{
+                display : block;
+                cursor: pointer;
+                font-size: 30px;
+                margin:10px;
+            }
+            #nav ul{
+                display:none;
+                flex-direction: column;
+                background-color:pink;/*give color to the nav bar background*/
+                padding:20px;
+                position:relative;
+                width: 100%;/*make it fit the screen size of any screen*/
+                justify-content: center;
+                text-align: center;
+                
+            }
+      #nav ul.active{
+    display:flex;
+}   
+
+
+.logo{
+        width:30px;
+        left:10px;
+
+    }
+
+    .header h1{
+        font-size:30px;
+    }
+        }
+ @media (max-width:600px){
+    /* Make the book items stack vertically on smaller screen to accommodate to the screen size*/
+            .item{
+                display: flex;
+                flex-direction:row ;
+                width:100%;
+            }
+            
+          
+   
+        }
+
+ 
+/*End of navigation setting*/
+
+/*Layout of the books*/
+.container{
+            display: flex;
+            position: relative;
+            background-color:transparent;
+            padding:20px;
+            
+            flex-flow:row wrap;/* allow the book to wrap to the next row when the have exceded the width of the screen*/
+            align-items: center;
+            justify-content:space-evenly;
+            align-content: flex-start;
+            align-items:center;
+            gap:40px;
+        }
+        .item{
+            background-color: transparent;
+            
+
+            display:flex;
+            flex-direction: row;
+            align-items: center;
+            margin:10px;          
+            padding:20px;
+            font-size: 1.5rem;
+            gap:20px;
+            justify-content: space-evenly;
+            text-align:center;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            
+            max-width: 600px;
+            flex:1 1 45%; /* allow only 2 books to be displayed on the screen*/
+        }
+        .item img{
+            width:40%;
+            max-width: 200px;
+            height: fit-content;
+            margin-right: 20px;
+            
+        }
+       
+        .item p {
+            white-space:normal;/* allow the text to wrap to next  row when the container width have been surpassed*/
+            font-size: 1rem;/* controlthe size of the font size*/
+            max-height: 400px;
+            overflow: hidden;/* hide the text that pass the max height of the cintainer*/
+            max-height:200px;/* we set the max height to make sure the hidden ufnstion work*/
+            word-wrap:normal;
+            
+            text-align:justify;
+            text-justify:inter-word;
+
+        }
+        .item p:hover {
+            overflow: visible;/* make the hidden text appear when you hover over the text*/
+            max-width: 500px;
+            max-height:fit-content;
+        }
+         .info{
+            flex:1;
+            min-width: 0;
+            flex-direction: column;
+            align-items: center;
+            gap:8px;
+            width:60%;
+            min-width: 0;
+        }
+        /*End of layout of books*/
+        
+        /* pay Button settings*/
+         .pay-btn {
+            max-width: 50%;
+        
+            background-color: var(--accent);
+            color:  black;
+            border: 2px solid purple;
+            padding: 10px;
+            border-radius: 10%;
+            
+            text-align: center;
+            font-size: large;
+            text-decoration: none;
+            cursor: pointer;
+            
+        }
+        .pay-btn:hover{
+            transition-duration: 0.1s;
+            background-color:var(--hover);
+            color:  white;
+            box-shadow:  aquamarine 0px 5px 5px;
+        }
+        .pay-btn:active {
+     box-shadow: 0 5px #e2f3fb;
+    transform: translateY(4px);
+}
+/*End of button setting*/
+
+
+/*Body settings*/
+ body{
+   
+    background: var(--bg);
+    color: var(--text)
+}
+
+/*End of body settings*/
+/* payment system css*/
+.pay_container{ /*the biggest container*/
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    margin:30px;
+    border: 2px solid black;
+    border-radius: 5px;
+    padding:15px;
+    outline-color: rgb(238, 0, 255);
+    outline-style: double ;
+    justify-content: center;
+    background-color: white;
+}
+.pay_container h1{
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    color: black ;
+}
+.img-container{ /*CONTAINER CONTAING THE IMG LOGO*/
+    display: flex;
+    justify-content:center ;
+    flex-direction:row;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 10px;
+}
+.img-container .p-logo{/*THOSES ARE THE IMAGES, THE ITEMS INSIDE THE CONTAINER*/
+    width: 80px;;
+    height:auto;
+    display: flex;
+    position: static;
+    
+   
+}
+
+.expiry-container{
+    display:flex;
+    flex-direction:row;
+    gap:10px;
+}
+form {
+  border-radius: 5px;
+  background-color: #f2f2f2;
+  padding: 20px;
+}
+/*make the form more asthetics as the input fields have more shape*/
+input[type=text],select{
+    width:80%;
+    padding: 12px;
+    margin: 2px;
+    display: inline-block;
+    border: 1px solid black;
+    border-radius: 4px;
+}
+/*style the expiry date*/
+input[type= number], select{
+    width:38%;
+    padding: 12px;
+    margin: 2px;
+    display: inline-block;
+    border: 1px solid black;
+    border-radius: 4px;
+}
+/*style the cvv code*/
+input[type=password]{
+    width:80%;
+    padding: 12px;
+    margin: 2px;
+    display: inline-block;
+    border: 1px solid black;
+    border-radius: 4px;
+}
+/* style the submit button*/
+input[type=submit] {
+  width: 100%;
+  background-color: yellow;
+  color: blue;
+  padding: 14px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background-color: orange;
+}
+   
+   
+
+.checkout{
+    display: flex;
+flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap:15px;
+    padding: 10px 20px;
+
+}
+/*Sucess page html layout and css*/
+.sucess_container{ /*the biggest container*/
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 40px auto;
+    
+    padding:15px;
+    border-radius: 5px;
+    outline-color: blue;
+    outline-style: solid ;
+    
+    background-color:white;
+}
+
+/*Accessibility button style*/
+/*the accessibility button that show all the different optionss*/
+.access_btn{
+   position:fixed;
+   cursor:pointer;
+   padding: 10px;
+   border-radius: 6px;
+   border:none;
+   top:15px;
+   right:15px;
+}
+.access_btn:hover{
+    background-color: yellow;
+}
+/* the option the user can choose from when they click the accesibility button*/
+.access_menu{
+    position:fixed;
+    top:60px;/* make the menu appear after the accessibility button*/
+    right:15px;
+    display: none;
+    flex-direction:column;/*make the option appear one under the other*/
+    gap:8px;/* it provide space between the different accesbility options*/
+    z-index:9999;/* it make the menu appear on top of any other element in the website*/
+
+}
+.access_menu button{
+    padding:8px;
+    border-radius: 6px;
+    border:none;/* remove the default setting of the button*/
+    background: white;
+    cursor: pointer;/*change the shape og pointer when on top of element*/
+}
+.access_menu button:hover{
+    background-color: yellow;
+}
+
+:root{
+    --bg: linear-gradient(to right,rgb(0, 149, 255) , rgb(0, 213, 255));;
+    --text:black;
+    --accent:pink;
+    --hover:rgb(206,130,238);
+}
+
+.high-contrast{
+    --bg:#000;
+    --text:#fff;
+    --accent:#ffd400;
+    --hover:#cca0ee;
+}
+
+.low-contrast{
+    --bg:white;
+    --text:black;
+    --accent: grey;
+    --hover:lightgrey;
+}
