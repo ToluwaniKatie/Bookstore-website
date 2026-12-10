@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        
+        <meta name="viewport" content="width=device-width, initial-scale = 1.0">
+        <title>Seas of Books</title>
+        <link rel ="stylesheet" href="css folder/style.css">
+    <script src="JS.folder/payment.js"></script>
+       <style>
+        payment{
+            display:flex;
+        }
+       </style>
+    </head>
+     <body>  
+        <!--Navigation bar logo-->
+        <div class="header">
+            <a href="./index.html">
+            <img src ="./images/books.png" alt="Logo of Sea of books" class="logo"> </a>
+        <h1>Sea of Books</h1>
+        </div>
+         <button id="accessibility_btn" class="access_btn">♿</button>
+            <div id="access_choice" class="access_menu">
+                <button id="increase_size">🔍+</button>
+                <button id="decrease_size">🔍-</button>
+                <button id="reset_btn">🔄</button>
+                <button id="change_color">🎨</button>
+            </div>
+        <!--Navigation bar-->
+        <div id = "nav">
+            <div class="hamburger" id="hamburger">  ☰  </div>
+        <ul>
+            <li><a href = "./index.html">Home</a></li>
+            <li><a href = "./aboutUs.html">About Us</a></li>
+            <li><a href = "./contactUs.html">Contact Us</a></li>
+        </ul>
+          
+        </div>
+
+
+        <!--checout section layout-->
+        <div class="pay_container"> <!--the biggest container-->
+            <h1>Checkout</h1>
+            
+            <!--the images of bank logos after title-->
+            <div class="img-container">  
+           
+             <img src ="./images/Mastercard.png" alt="Mastercard logo" class="p-logo">
+                 <img src ="./images/visa_logo.png" alt="Visa logo" class="p-logo" >
+         <img src ="./images/paypal.png" alt="PayPal logo" class="p-logo" >
+        </div>
+
+        <h2>Payment Information</h2>
+            <div class="checkout">
+
+                <form>
+            <!--The car number input-->
+            <label for="master_card">Card Number</label>
+            <input type="text" id="master_card"  placeholder="5123593053950234" required><br>
+           
+            <!--card expiry dates (month and year)-->
+            <label for="exp_month">Expiry</label>
+    <div class="expiry-container">
+            <!--List of the only available months the user can choose from-->
+    <select id="exp_month" >
+    <option value = -1>Month</option>
+    <option value = 1>01</option>
+    <option value = 2>02</option>
+    <option value = 3>03</option>
+    <option value = 4>04</option>
+    <option value = 5>05</option>
+    <option value = 6>06</option>
+    <option value = 7>07</option>
+    <option value = 8>08</option>
+    <option value = 9>09</option>
+    <option value = 10>10</option>
+    <option value = 11>11</option>
+    <option value = 12>12</option>
+    </select>
+    <!--option of the years the user can type in from with a minimum of year being 2026-->
+   <input type="number" id="expiry_year" placeholder="Year" min="2026" max="2060"><br>
+    </div>
+   <!--enter the cvv_code with a limit of 3 number-->
+             <label for="cvv_code">CVV Code</label>
+            <input type="password" id="cvv_code" placeholder="465" pattern="[0-9]{3}" required><br>
+            <input type="checkbox" id="save_card" name="Save card details">
+            <label for="save_card">Save card details for future purchases</label>
+            <input type="submit" id="paid_btn" value="Submit" >
+            
+        </form>        
+            </div>
+             
+
+        
+        
+        </div>
+        
+               
+            
+          
+    </body>
+</html>
